@@ -87,10 +87,10 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
        width="100%" />
 </p>
 
-<!-- Contribution Tetris -->
+<!-- Contribuições -->
 <p align="center">
   <img src="./assets/analytics/tetris-header.svg"
-       alt="Contribution Tetris"
+       alt="Contribuições"
        width="100%" />
 </p>
 
