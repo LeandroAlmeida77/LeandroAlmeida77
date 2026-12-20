@@ -27,22 +27,12 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
 </p>
 
-<h2 align = "center">
-🛠️ Tecnologias e ferramentas
-</h2>
+<p align="center">
+  <img src="./assets/technologies/tech-header.svg" alt="Tecnologias e ferramentas" width="100%" />
+</p>
 
 <p align="center">
-  <img alt="Java" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" />
-  <img alt="CSharp" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" />
-  <img alt="Python" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" />
-  <img alt="HTML" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" />
-  <img alt="CSS" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" />
-  <img alt="JavaScript" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" />
-  <img alt="MySQL" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" />
-  <img alt="VSCode" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" />
-  <img alt="IntelliJ" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-original.svg" />
-  <img alt="Git" width="40px" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" />
-  <img alt="GitHub" width="40px" src="https://cdn.simpleicons.org/github/white" />
+  <img src="./assets/technologies/tech-dashboard.svg" alt="Banco de dados: SQL, MySQL e modelagem relacional. Linguagens: Java, C#, Python e JavaScript. Web: HTML5 e CSS3. Ferramentas: VS Code, IntelliJ IDEA, Git e GitHub." width="100%" />
 </p>
 
 <p align="center">
