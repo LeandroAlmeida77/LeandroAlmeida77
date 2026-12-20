@@ -82,7 +82,7 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/developer-metrics.svg"
+  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/refs/heads/output/developer-metrics.svg"
        alt="Developer Metrics - Estatísticas GitHub"
        width="100%" />
 </p>
@@ -95,7 +95,7 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/github-tetris-dark.svg"
+  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/refs/heads/output/github-tetris-dark.svg"
        alt="Deep Blue Contribution Tetris"
        width="100%" />
 </p>
