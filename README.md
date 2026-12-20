@@ -23,6 +23,10 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="./assets/profile/profile-dashboard.svg" alt="Formação: ADS; Interesse: Banco de dados; Foco: SQL e MySQL; Conhecimentos complementares: Java e POO" width="100%" />
 </p>
 
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
+
 <h2 align = "center">
 🛠️ Tecnologias e ferramentas
 </h2>
@@ -41,7 +45,9 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img alt="GitHub" width="40px" src="https://cdn.simpleicons.org/github/white" />
 </p>
 
---- 
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
 
 <h2 align = "center">
 💻 Meu setup
@@ -55,7 +61,9 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="https://img.shields.io/badge/16%20GB%20Crucial%204800%20MHz-1a1b27?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMiA2aDIwdjlIMnpNNCA4aDN2NEg0ek05IDhoM3Y0SDl6TTE0IDhoM3Y0aC0zek0xOSA4aDJ2NGgtMnpNMyAxNi41aDEuNVYxOUgzek02IDE2LjVoMS41VjE5SDZ6TTkgMTYuNWgxLjVWMTlIOXpNMTQuNSAxNi41SDE2VjE5aC0xLjV6TTE3LjUgMTYuNUgxOVYxOWgtMS41ek0yMCAxNi41aDEuNVYxOUgyMHoiLz48L3N2Zz4%3D&labelColor=1a1b27&color=0055ff"/>
 </p>
 
---- 
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
 
 <h2 align="center">
 📊 GitHub Stats
@@ -74,6 +82,10 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=LeandroAlmeida77&theme=tokyonight" width="49%" alt="Linguagens mais usadas"/>
 </p>
 
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
+
 ## 🧱 Contribuições
 
 <p align="center">
@@ -84,7 +96,9 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   </picture>
 </p>
 
----
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
 
 <h1 align="center">
 🚀 Projetos
@@ -100,7 +114,9 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
 
 </p>
 
----
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
 
 <p align="center">
   <i>🤖 A IA gera o código, mas quem garante que ele funcione é o programador 🧠.</i>
