@@ -39,6 +39,25 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
 </p>
 
+<!-- Projetos -->
+<p align="center">
+  <img src="./assets/projects/projects-header.svg"
+       alt="Projetos"
+       width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/gleonelClass/2026-vianna-fpoo-projeto-hemominas-group-7">
+    <img src="./assets/projects/hemominas.svg"
+         alt="Hemominas - Sistema de gerenciamento de doações de sangue"
+         width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+</p>
+
 <h2 align = "center">
 💻 Meu setup
 </h2>
