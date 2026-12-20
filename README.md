@@ -74,57 +74,37 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
   <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
 </p>
 
-<h2 align="center">
-📊 GitHub Stats
-</h2>
-
+<!-- Developer Analytics -->
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=LeandroAlmeida77&theme=tokyonight" alt="Profile details"/>
+  <img src="./assets/analytics/analytics-header.svg"
+       alt="Estatísticas GitHub"
+       width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=LeandroAlmeida77&theme=tokyonight&hide_border=true&background=0d1117" alt="Streak"/>
+  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/developer-metrics.svg"
+       alt="Developer Metrics - Estatísticas GitHub"
+       width="100%" />
+</p>
+
+<!-- Contribution Tetris -->
+<p align="center">
+  <img src="./assets/analytics/tetris-header.svg"
+       alt="Contribution Tetris"
+       width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=LeandroAlmeida77&theme=tokyonight" width="49%" alt="Repos por linguagem"/>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=LeandroAlmeida77&theme=tokyonight" width="49%" alt="Linguagens mais usadas"/>
+  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/github-tetris-dark.svg"
+       alt="Deep Blue Contribution Tetris"
+       width="100%" />
 </p>
 
+<!-- Divisor Data Flow -->
 <p align="center">
-  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
-</p>
-
-## 🧱 Contribuições
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/github-tetris-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/github-tetris.svg" />
-    <img alt="Tetris animation" src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/output/github-tetris-dark.svg" />
-  </picture>
-</p>
-
-<p align="center">
-  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
-</p>
-
-<h1 align="center">
-🚀 Projetos
-</h1>
-
-<p align="center">
-  <i> Repositórios de Projetos  </i>
-</p>
-
-<p align = "center">
-🎓 **Projetos Acadêmicos** - Desenvolvidos na Graduação
-💻 **Projetos Pessoais** - Aplicações e experimento em prática
-
-</p>
-
-<p align="center">
-  <img src="./assets/dividers/data-flow.svg" alt="" width="100%" />
+  <img src="./assets/dividers/data-flow.svg"
+       alt=""
+       width="100%" />
 </p>
 
 <p align="center">

@@ -9,11 +9,11 @@ const DEMO = process.env.DEMO === "1"; // modo de teste local, com dados aleató
 const CELL = 12, GAP = 3, STEP = CELL + GAP, PAD = 16, FALL = 110, ROWS = 7;
 
 // Cores clássicas das peças do Tetris (I, O, T, S, Z, J, L)
-const PIECE_COLORS = ["#2ac3de", "#e0af68", "#bb9af7", "#9ece6a", "#f7768e", "#7aa2f7", "#ff9e64"];
+const PIECE_COLORS = ["#38BDF8", "#0EA5E9", "#0284C7", "#0891B2", "#22D3EE", "#2563EB", "#7DD3FC"];
 
 const THEMES = {
-  light: { empty: "#ebedf0", frame: "#d0d7de" },
-  dark: { empty: "#21262d", frame: "#30363d" },
+  light: { empty: "#21262D", frame: "#1E3A5F" },
+  dark: { empty: "#21262D", frame: "#1E3A5F" },
 };
 
 async function fetchGrid() {
@@ -84,7 +84,7 @@ function render(grid, pieces, theme) {
   const pct = (v) => v.toFixed(3);
 
   let css = `.empty{fill:${theme.empty}}.frame{fill:none;stroke:${theme.frame};stroke-width:1}`;
-  let body = "";
+  let body = `<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="12" fill="#161B22" stroke="${theme.frame}"/>`;
 
   // Fundo: grade vazia
   for (let c = 0; c < cols; c++)
@@ -97,17 +97,17 @@ function render(grid, pieces, theme) {
     const e = s + fallPct;
     const color = PIECE_COLORS[i % PIECE_COLORS.length];
     css += `.p${i}{animation:k${i} ${D.toFixed(2)}s linear infinite}`;
-    css += `@keyframes k${i}{0%{opacity:0;transform:translateY(-${startY}px)}${pct(s)}%{opacity:1;transform:translateY(-${startY}px);animation-timing-function:cubic-bezier(.45,0,1,1)}${pct(e)}%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(0)}}`;
+    css += `@keyframes k${i}{0%{opacity:0;transform:translateY(-${startY}px)}${pct(Math.max(0,s-0.001))}%{opacity:0;transform:translateY(-${startY}px)}${pct(s)}%{opacity:1;transform:translateY(-${startY}px);animation-timing-function:cubic-bezier(.45,0,1,1)}${pct(e)}%{opacity:1;transform:translateY(0)}93%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(0)}}`;
     body += `<g class="p${i}">`;
     for (const [c, r] of cells) {
       const x = PAD + c * STEP, y = gy + r * STEP;
       body += `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2" fill="${color}"/>`;
-      body += `<rect x="${x + 2}" y="${y + 2}" width="${CELL - 4}" height="${CELL - 4}" rx="1" fill="#fff" fill-opacity=".18"/>`;
+      body += `<rect x="${x + 2}" y="${y + 2}" width="${CELL - 4}" height="${CELL - 4}" rx="1" fill="#7DD3FC" fill-opacity=".18"/>`;
     }
     body += `</g>`;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tetris com as contribuições do GitHub"><style>${css}</style>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tetris com as contribuições do GitHub"><style>${css}@media (prefers-reduced-motion:reduce){g{animation:none!important;opacity:1;transform:none}}</style>${body}</svg>`;
 }
 
 const grid = await fetchGrid();

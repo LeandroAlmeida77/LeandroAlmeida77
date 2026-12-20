@@ -1,4 +1,4 @@
-name: Generate Tetris
+name: Generate Developer Analytics
 
 on:
   schedule:
@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: developer-analytics-output
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -24,8 +28,14 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate Tetris SVGs
+      - name: Generate Developer Analytics SVGs
         run: node .github/scripts/tetris.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      - name: Generate Developer Metrics
+        run: node .github/scripts/metrics.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
