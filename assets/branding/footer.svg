@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="175" viewBox="0 0 900 175" role="img" aria-labelledby="title desc">
+<title id="title">End of Query</title><desc id="desc">SELECT conhecimento FROM aprendizado_continuo; Sempre há uma próxima consulta.</desc>
+<style>.pulse { animation: pulse 3s ease-in-out infinite; } @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } } @media (prefers-reduced-motion: reduce) { .pulse { animation:none; } }</style>
+<rect x="1" y="1" width="898" height="173" rx="14" fill="#161B22" stroke="#1E3A5F"/>
+<path d="M1 38 H899" stroke="#1E3A5F"/>
+<circle cx="22" cy="19" r="5" fill="#38BDF8"/><circle cx="39" cy="19" r="5" fill="#1E3A5F"/><circle cx="56" cy="19" r="5" fill="#1E3A5F"/>
+<g font-family="Cascadia Code, Consolas, DejaVu Sans Mono, monospace">
+<text x="870" y="24" fill="#8B949E" font-size="14" text-anchor="end">profile.sql</text>
+<text x="30" y="77" fill="#38BDF8" font-size="20">SELECT <tspan fill="#E6EDF3">conhecimento</tspan></text>
+<text x="30" y="105" fill="#38BDF8" font-size="20">FROM <tspan fill="#E6EDF3">aprendizado_continuo;</tspan></text>
+<text x="30" y="146" fill="#8B949E" font-size="15">-- Sempre há uma próxima consulta.</text>
+<circle class="pulse" cx="775" cy="141" r="4" fill="#38BDF8"/><text x="870" y="146" fill="#38BDF8" font-size="14" text-anchor="end">Query OK</text></g></svg>

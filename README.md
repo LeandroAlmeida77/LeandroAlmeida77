@@ -107,11 +107,9 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
        width="100%" />
 </p>
 
+<!-- Rodapé End of Query -->
 <p align="center">
-  <i>🤖 A IA gera o código, mas quem garante que ele funcione é o programador 🧠.</i>
-</p>
-
-<!-- Rodapé Animado -->
-<p align="center">
-  <img width="100%" alt="Rodapé" src="https://capsule-render.vercel.app/api?type=waving&color=0:0055ff,100:000000&height=120&section=footer&animation=fadeIn" />
+  <img src="./assets/branding/footer.svg"
+       alt="Sempre há uma próxima consulta."
+       width="100%" />
 </p>
