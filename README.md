@@ -89,7 +89,7 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
 
 <!-- Contribuições -->
 <p align="center">
-  <img src="./assets/analytics/tetris-header.svg"
+  <img src="./assets/analytics/contributions-header.svg"
        alt="Contribuições"
        width="100%" />
 </p>
