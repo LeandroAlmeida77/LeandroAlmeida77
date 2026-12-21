@@ -82,7 +82,7 @@ Sou estudante de Análise e Desenvolvimento de Sistemas e direciono meus estudos
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/refs/heads/output/developer-metrics.svg"
+  <img src="https://raw.githubusercontent.com/LeandroAlmeida77/LeandroAlmeida77/refs/heads/output/developer-analytics.svg"
        alt="Developer Metrics - Estatísticas GitHub"
        width="100%" />
 </p>

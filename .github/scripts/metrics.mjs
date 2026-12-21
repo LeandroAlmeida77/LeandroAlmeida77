@@ -58,4 +58,4 @@ function render(d){
  b+='<path d="M28 633H872" stroke="#1E3A5F"/>'+text(28,658,demo?'DEMONSTRAÇÃO · dados fictícios':'Atualizado em '+new Date().toISOString().slice(0,10)+' UTC',14,'#8B949E')+text(872,658,'GitHub API',14,'#8B949E',400,'end');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="676" viewBox="0 0 900 676" role="img"><title>Developer Metrics</title><g font-family="Segoe UI, Arial, sans-serif">${b}</g></svg>`;
 }
-const data=await collect();mkdirSync('dist',{recursive:true});writeFileSync('dist/developer-metrics.svg',render(data));console.log('Developer Metrics gerado'+(demo?' (DEMO)':''));
+const data=await collect();mkdirSync('dist',{recursive:true});writeFileSync('dist/developer-analytics.svg',render(data));console.log('Developer Metrics gerado'+(demo?' (DEMO)':''));
