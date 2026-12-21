@@ -26,18 +26,20 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Generate Developer Analytics SVGs
         run: node .github/scripts/tetris.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.ANALYTICS_TOKEN }}
+          CALENDAR_FILE: ${{ runner.temp }}/analytics-calendar.json
           GITHUB_USER: ${{ github.repository_owner }}
 
       - name: Generate Developer Metrics
         run: node .github/scripts/metrics.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.ANALYTICS_TOKEN }}
+          CALENDAR_FILE: ${{ runner.temp }}/analytics-calendar.json
           GITHUB_USER: ${{ github.repository_owner }}
 
       - name: Push to output branch

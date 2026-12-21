@@ -1,3 +1,4 @@
+import { calendar } from './calendar.mjs';
 // Gera um SVG animado de "Tetris" a partir do gráfico de contribuições do GitHub.
 // Sem dependências: usa apenas o Node 18+ (fetch nativo).
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -17,22 +18,8 @@ const THEMES = {
 };
 
 async function fetchGrid() {
-  if (DEMO) {
-    return Array.from({ length: 53 }, () =>
-      Array.from({ length: ROWS }, () => (Math.random() < 0.45 ? 1 + Math.floor(Math.random() * 6) : 0))
-    );
-  }
-  if (!USER || !TOKEN) throw new Error("Defina GITHUB_USER e GITHUB_TOKEN.");
-  const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount weekday}}}}}}`;
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "tetris-contrib" },
-    body: JSON.stringify({ query, variables: { login: USER } }),
-  });
-  const json = await res.json();
-  const weeks = json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
-  if (!weeks) throw new Error("Falha ao ler contribuições: " + JSON.stringify(json));
-  return weeks.map((w) => {
+  const c = await calendar();
+  return c.contributionCalendar.weeks.map(w => {
     const col = Array(ROWS).fill(0);
     for (const d of w.contributionDays) col[d.weekday] = d.contributionCount;
     return col;
@@ -112,6 +99,9 @@ function render(grid, pieces, theme) {
 
 const grid = await fetchGrid();
 const pieces = buildPieces(grid);
+const active = grid.flat().filter(v=>v>0).length;
+if(pieces.flat().length!==active) throw Error("Divergência de células");
+console.log(`Tetris: ${active} dias ativos.`);
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/github-tetris.svg", render(grid, pieces, THEMES.light));
 writeFileSync("dist/github-tetris-dark.svg", render(grid, pieces, THEMES.dark));
