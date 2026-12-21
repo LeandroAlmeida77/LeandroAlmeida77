@@ -15,11 +15,30 @@ async function collect(){
  const days=c.contributionCalendar.weeks.flatMap(w=>w.contributionDays);
  const base={contributions:c.contributionCalendar.totalContributions,commits:c.totalCommitContributions,prs:c.totalPullRequestContributions,streak:streak(days)};
  if(demo)return {...base,repos:12,stars:8,languages:[['Java',42],['SQL',28],['JavaScript',15],['CSS',10],['HTML',5]]};
- let cursor=null,repos=0,stars=0; const langs=new Map();
- do{const {user:u}=await api(`query($login:String!,$cursor:String){user(login:$login){repositories(first:30,after:$cursor,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){pageInfo{hasNextPage endCursor} nodes{name stargazerCount languages(first:100){pageInfo{hasNextPage} edges{size node{name}}}}}}}`,{login:user,cursor});
- const page=u.repositories; for(const repo of page.nodes){repos++;stars+=repo.stargazerCount;if(repo.languages.pageInfo.hasNextPage)throw Error('Mais de 100 linguagens em '+repo.name);for(const e of repo.languages.edges)langs.set(e.node.name,(langs.get(e.node.name)||0)+e.size);}
- cursor=page.pageInfo.hasNextPage?page.pageInfo.endCursor:null;
- }while(cursor);
+ let repos=0,stars=0; const langs=new Map(), seen=new Set();
+ const fields=`id name isPrivate isFork stargazerCount languages(first:100){pageInfo{hasNextPage} edges{size node{name}}}`;
+ function add(repo){
+  if(!repo || repo.isFork || seen.has(repo.id))return;
+  seen.add(repo.id);
+  if(repo.languages.pageInfo.hasNextPage)throw Error('Limite de linguagens por repositório excedido');
+  for(const e of repo.languages.edges)if(e.size>0)langs.set(e.node.name,(langs.get(e.node.name)||0)+e.size);
+ }
+ async function pages(connection,args){
+  let cursor=null;
+  do{
+   const {user:u}=await api(`query($login:String!,$cursor:String){user(login:$login){${connection}(first:30,after:$cursor,${args}){pageInfo{hasNextPage endCursor} nodes{${fields}}}}}`,{login:user,cursor});
+   const page=u[connection];
+   for(const repo of page.nodes){
+    if(!repo)continue;
+    if(connection==='repositories'&&!repo.isPrivate&&!repo.isFork){repos++;stars+=repo.stargazerCount;}
+    add(repo);
+   }
+   cursor=page.pageInfo.hasNextPage?page.pageInfo.endCursor:null;
+  }while(cursor);
+ }
+ await pages('repositories','ownerAffiliations:OWNER,isFork:false');
+ await pages('repositoriesContributedTo','includeUserRepositories:true,contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,PULL_REQUEST_REVIEW,REPOSITORY]');
+ console.log(`Linguagens: ${langs.size}; repositórios acessíveis considerados: ${seen.size}.`);
  return {...base,repos,stars,languages:[...langs].sort((a,b)=>b[1]-a[1])};
 }
 function render(d){
@@ -31,7 +50,7 @@ function render(d){
  [['Commits · 12 meses',d.commits],['Repositórios públicos próprios',d.repos],['Pull requests · 12 meses',d.prs],['Estrelas recebidas · repos. próprios',d.stars]].forEach(([label,v],i)=>{let x=28+(i%2)*430,y=60+Math.floor(i/2)*90;b+=rect(x,y,414,78)+text(x+16,y+24,label,15,'#8B949E')+text(x+16,y+59,v,32,'#38BDF8',600);});
  b+=rect(28,244,844,110)+text(44,270,'Sequência de contribuições · últimos 12 meses',17,'#E6EDF3',600);
  d.streak.forEach((v,i)=>{let x=239+i*422;b+=text(x,310,v+(v===1?' dia':' dias'),29,i?'#E6EDF3':'#38BDF8',600,'middle')+text(x,336,i?'Maior sequência':'Sequência atual',15,'#8B949E',400,'middle');});
- b+=text(28,390,'Distribuição de linguagens',22,'#E6EDF3',600)+text(28,414,'Volume de código · repositórios públicos próprios, sem forks',15,'#8B949E');
+ b+=text(28,390,'Distribuição de linguagens',22,'#E6EDF3',600)+text(28,414,'Volume de código · projetos próprios e colaborativos, sem forks',15,'#8B949E');
  const total=d.languages.reduce((s,l)=>s+l[1],0);const top=d.languages.slice(0,5);if(d.languages.length>5)top.push(['Outras',d.languages.slice(5).reduce((s,l)=>s+l[1],0)]);
  const circumference=2*Math.PI*78;let offset=0;b+='<circle cx="190" cy="526" r="78" fill="none" stroke="#1E3A5F" stroke-width="22"/>';
  top.forEach(([name,v],i)=>{const len=v/total*circumference;b+=`<circle cx="190" cy="526" r="78" fill="none" stroke="${colors[i]}" stroke-width="22" stroke-dasharray="${len} ${circumference-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 190 526)"/>`;offset+=len;const y=447+i*30;b+=`<rect x="350" y="${y-13}" width="12" height="12" rx="2" fill="${colors[i]}"/>`+text(374,y,name,17)+text(850,y,(100*v/total).toFixed(1).replace('.',',')+'%',17,'#8B949E',400,'end');});
